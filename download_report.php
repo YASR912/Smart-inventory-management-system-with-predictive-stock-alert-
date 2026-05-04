@@ -1,8 +1,8 @@
 <?php
 session_start();
 
-// 🔐 Allow Admin and Manager to download reports
-// Fixed: Using 'Admin' and 'Manager' to match the rest of the application
+//  Allow Admin and Manager to download reports
+
 if (!isset($_SESSION['role']) || !in_array($_SESSION['role'], ['Admin', 'Manager'])) {
     header('HTTP/1.0 403 Forbidden');
     die("Access Denied: You do not have permission to download reports.");
