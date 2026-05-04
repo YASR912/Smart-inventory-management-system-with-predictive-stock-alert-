@@ -27,9 +27,7 @@ if ($role === 'Admin' || $role === 'Manager') {
     $activeUserCount = mysqli_fetch_assoc($activeUserCount)['count'];
 }
 
-// ============================================================
-// CHART 1: Inventory Status — real data from DB
-// ============================================================
+
 $inventoryStatusQuery = mysqli_query($con, "
     SELECT 
         SUM(CASE WHEN Quantity > 10 THEN 1 ELSE 0 END) AS in_stock,
@@ -43,9 +41,7 @@ $inStock    = (int)($inventoryStatus['in_stock']    ?? 0);
 $lowStock   = (int)($inventoryStatus['low_stock']   ?? 0);
 $outOfStock = (int)($inventoryStatus['out_of_stock'] ?? 0);
 
-// ============================================================
-// CHART 2: Monthly Sales Trend — last 6 months from DB
-// ============================================================
+
 $salesTrendQuery = mysqli_query($con, "
     SELECT 
         DATE_FORMAT(SaleDate, '%b') AS month,
