@@ -14,17 +14,15 @@ while ($row = $result->fetch_assoc()) {
 
     $product_id = $row['ItemID'];
 
-    // 🔥 نعمل بصمة للحالة الحالية
-    $current_state = md5(
+      $current_state = md5(
         $row['current_stock'] . '-' .
         $row['reorder_point'] . '-' .
         $row['decision']
     );
 
-    // ✅ لو الحالة اتغيرت
-    if ($row['last_state'] !== $current_state) {
+      if ($row['last_state'] !== $current_state) {
 
-        // 📧 فقط لو محتاج reorder
+    
         if (in_array($row['decision'], ['Reorder Now', 'Reorder Soon'])) {
 
             $users = $con->query("
@@ -56,8 +54,7 @@ while ($row = $result->fetch_assoc()) {
             }
         }
 
-        // ✅ تحديث الحالة (حتى لو ما أرسل)
-        $con->query("
+     $con->query("
             UPDATE predictions 
             SET last_state = '$current_state'
             WHERE product_id = $product_id
@@ -65,5 +62,5 @@ while ($row = $result->fetch_assoc()) {
     }
 }
 
-echo "✅ Smart Alerts Done";
+echo " Smart Alerts Done";
 ?>
